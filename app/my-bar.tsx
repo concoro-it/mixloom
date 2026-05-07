@@ -100,7 +100,7 @@ function FilledState() {
         </View>
         <View style={{ flex: 1 }}>
           <Text style={[typography.section, { color: colors.textTertiary, marginBottom: 6 }]}>Bar Puani</Text>
-          <Text style={[typography.body, { color: colors.textSecondary, fontSize: 12, lineHeight: 18 }]}>Envanterin dunya klasiklerinin %78'ini yapmaya elverisli.</Text>
+          <Text style={[typography.body, { color: colors.textSecondary, fontSize: 12, lineHeight: 18 }]}>Envanterin dunya klasiklerinin %78&apos;ini yapmaya elverisli.</Text>
         </View>
       </View>
 

@@ -51,7 +51,7 @@ export default function HomeScreen() {
             }}
           />
           <View style={{ position: 'absolute', left: 16, right: 16, bottom: 16 }}>
-            <Text style={[typography.section, { color: colors.gold, marginBottom: 8 }]}>Today's Story</Text>
+            <Text style={[typography.section, { color: colors.gold, marginBottom: 8 }]}>Today&apos;s Story</Text>
             <Text style={[typography.title, { color: colors.textPrimary, fontSize: 28 }]}>The Negroni</Text>
             <Text style={[typography.body, { color: colors.textSecondary, marginTop: 6, lineHeight: 19 }]}>Florence, 1919. Count Camillo Negroni asked his bartender to stiffen his Americano by replacing soda water with gin.</Text>
           </View>
