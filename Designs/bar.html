@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mixloom Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #100c09;
+      --surface: #1c1510;
+      --surface-2: #251b13;
+      --text: #f6e8d9;
+      --muted: #bca690;
+      --line: #3d3024;
+      --accent: #e69b64;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(860px 600px at 100% -10%, rgba(179,108,57,0.26) 0%, transparent 55%),
+        radial-gradient(760px 500px at 0 100%, rgba(63,45,31,0.5) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    .phone {
+      width: min(420px, 100%);
+      min-height: 820px;
+      border: 1px solid rgba(230,155,100,0.25);
+      border-radius: 44px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1b130e 0%, #100c09 100%);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-weight: 500;
+      font-size: 40px;
+      letter-spacing: -0.02em;
+    }
+
+    .count {
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .shelf {
+      margin: 0 24px 14px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(170deg, var(--surface), var(--surface-2));
+      overflow: hidden;
+      animation: load 740ms ease both;
+    }
+
+    .shelf article {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(246,232,217,0.14);
+    }
+
+    .shelf article:last-child { border-bottom: 0; }
+
+    .shelf h2 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .meta {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill {
+      align-self: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(230,155,100,0.35);
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .actions {
+      margin: 8px 24px 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #1a130e;
+      color: var(--text);
+      padding: 13px 14px;
+      text-align: left;
+      font-family: "Manrope", sans-serif;
+      cursor: pointer;
+      transition: border-color 220ms ease, transform 220ms ease;
+    }
+
+    button:hover {
+      border-color: rgba(230,155,100,0.45);
+      transform: translateY(-2px);
+    }
+
+    button strong {
+      font-family: "Fraunces", serif;
+      font-weight: 400;
+      font-size: 24px;
+      display: block;
+    }
+
+    button span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    nav {
+      margin-top: auto;
+      padding: 16px 24px 24px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: linear-gradient(to top, rgba(16,12,9,0.95), rgba(16,12,9,0));
+    }
+
+    nav .active { color: var(--accent); }
+
+    @keyframes load {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 0; }
+      .phone { width: 100%; min-height: 100vh; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="phone">
+    <header>
+      <h1>My Bar</h1>
+      <span class="count">26 bottles</span>
+    </header>
+
+    <section class="shelf">
+      <article>
+        <div>
+          <h2>London Dry Gin</h2>
+          <p class="meta">Juniper-forward / 750ml</p>
+        </div>
+        <span class="pill">High stock</span>
+      </article>
+
+      <article>
+        <div>
+          <h2>Sweet Vermouth</h2>
+          <p class="meta">Herbal body / 375ml</p>
+        </div>
+        <span class="pill">Refill soon</span>
+      </article>
+
+      <article>
+        <div>
+          <h2>Mezcal Espadin</h2>
+          <p class="meta">Smoky finish / 500ml</p>
+        </div>
+        <span class="pill">In rotation</span>
+      </article>
+    </section>
+
+    <div class="actions">
+      <button><strong>Add Bottle</strong><span>Scan label and classify automatically</span></button>
+      <button><strong>Build From Bar</strong><span>Filter recipes by what you own</span></button>
+      <button><strong>Shopping Draft</strong><span>Generate one-click refill list</span></button>
+    </div>
+
+    <nav>
+      <span>Home</span>
+      <span>Journey</span>
+      <span class="active">Bar</span>
+      <span>Profile</span>
+    </nav>
+  </section>
+</body>
+</html>

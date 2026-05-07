@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mixloom Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #100d0a;
+      --panel: #1b1510;
+      --panel-soft: #241c15;
+      --text: #f6e9dc;
+      --muted: #b6a18d;
+      --line: #3a2f24;
+      --accent: #e58b4b;
+      --accent-soft: #7b4d2b;
+      --radius: 26px;
+      --shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 80% -10%, #5f3316 0%, transparent 45%),
+        radial-gradient(900px 600px at -10% 100%, #2d1f15 0%, transparent 55%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .phone {
+      width: min(420px, 100%);
+      min-height: 820px;
+      border-radius: 44px;
+      background: linear-gradient(170deg, rgba(33,25,18,0.96), rgba(16,12,9,0.98));
+      border: 1px solid rgba(229, 139, 75, 0.22);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.025),
+        rgba(255,255,255,0.025) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    header {
+      padding: 24px 24px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge, .date {
+      font-family: "IBM Plex Mono", monospace;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hero {
+      padding: 12px 24px 20px;
+      animation: rise 700ms cubic-bezier(.19,1,.22,1) both;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: clamp(38px, 8vw, 54px);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 34ch;
+    }
+
+    .dna {
+      margin: 20px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: linear-gradient(140deg, rgba(229,139,75,0.09), rgba(0,0,0,0));
+      animation: rise 820ms cubic-bezier(.19,1,.22,1) both;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(246,233,220,0.14);
+    }
+
+    .row:last-child { border-bottom: 0; }
+
+    .label {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .value {
+      font-family: "Fraunces", serif;
+      font-size: 22px;
+      font-variation-settings: "SOFT" 40;
+    }
+
+    .grid {
+      padding: 0 24px 30px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px 16px;
+      background: linear-gradient(170deg, var(--panel), var(--panel-soft));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 260ms ease, border-color 260ms ease;
+      animation: rise 980ms cubic-bezier(.19,1,.22,1) both;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229,139,75,0.55);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .arrow {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--accent-soft);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    nav {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(to top, rgba(16,13,10,0.95) 60%, rgba(16,13,10,0));
+      padding: 14px 24px 24px;
+      display: flex;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+    }
+
+    nav span {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav span.active { color: var(--accent); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 0; }
+      .phone { width: 100%; min-height: 100vh; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="phone">
+    <header>
+      <span class="badge">Edition 04</span>
+      <span class="date">Thu, Apr 02</span>
+    </header>
+
+    <div class="hero">
+      <h1>Build your<br>palate map.</h1>
+      <p class="lead">Track every sip, surface your flavor bias, and discover bottles that match your late-night profile.</p>
+    </div>
+
+    <div class="dna">
+      <div class="row"><span class="label">Citrus affinity</span><span class="value">72%</span></div>
+      <div class="row"><span class="label">Spirit comfort</span><span class="value">Gin / Mezcal</span></div>
+      <div class="row"><span class="label">Tonight mood</span><span class="value">Smoky & Dry</span></div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Journey</h3>
+          <p>Your weekly tasting sequence</p>
+        </div>
+        <div class="arrow">+</div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>My Bar</h3>
+          <p>26 bottles in inventory</p>
+        </div>
+        <div class="arrow">+</div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3>Review</h3>
+          <p>Log balance, finish, and notes</p>
+        </div>
+        <div class="arrow">+</div>
+      </article>
+    </div>
+
+    <nav>
+      <span class="active">Home</span>
+      <span>Journey</span>
+      <span>Bar</span>
+      <span>Profile</span>
+    </nav>
+  </section>
+</body>
+</html>

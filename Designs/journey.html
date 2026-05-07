@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mixloom Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0b09;
+      --surface: #19120d;
+      --surface-2: #221911;
+      --text: #f8ebdd;
+      --muted: #b89e87;
+      --line: #423327;
+      --ok: #e59156;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(700px 420px at 100% 0, rgba(142,78,38,0.28) 0%, transparent 60%),
+        radial-gradient(700px 500px at 0 100%, rgba(60,40,27,0.45) 0%, transparent 65%),
+        var(--bg);
+    }
+
+    .phone {
+      width: min(420px, 100%);
+      min-height: 820px;
+      border-radius: 44px;
+      border: 1px solid rgba(229,145,86,0.24);
+      background: linear-gradient(180deg, #1d140e 0%, #110c09 100%);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 26px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .track {
+      margin: 8px 24px 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(165deg, var(--surface), var(--surface-2));
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 38px;
+      animation: reveal 600ms ease both;
+    }
+
+    .step::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid var(--muted);
+      position: absolute;
+      left: 6px;
+      top: 7px;
+      background: #130e0a;
+      z-index: 2;
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: -16px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--line), transparent);
+    }
+
+    .step:last-child::after { display: none; }
+    .step.done::before { border-color: var(--ok); background: var(--ok); }
+    .step.active::before {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 6px rgba(229,145,86,0.15);
+    }
+
+    .title {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .copy {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .stamp {
+      margin-top: 7px;
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--ok);
+      border: 1px solid rgba(229,145,86,0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .insight {
+      margin: 0 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .insight b {
+      font-family: "Fraunces", serif;
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .insight p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    nav {
+      margin-top: auto;
+      padding: 16px 24px 24px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      color: var(--muted);
+      background: linear-gradient(to top, rgba(16,11,9,0.92), rgba(16,11,9,0));
+    }
+
+    nav span.active { color: var(--ok); }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 0; }
+      .phone { width: 100%; min-height: 100vh; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="phone">
+    <header>
+      <h1>Journey</h1>
+      <span class="meta">Week 14</span>
+    </header>
+
+    <div class="track">
+      <article class="step done" style="animation-delay: 80ms;">
+        <h2 class="title">Bright Opening</h2>
+        <p class="copy">Sour citrus profiles with dry gin templates.</p>
+        <span class="stamp">Completed</span>
+      </article>
+
+      <article class="step done" style="animation-delay: 180ms;">
+        <h2 class="title">Bitter Layer</h2>
+        <p class="copy">Amaro and vermouth balancing drills.</p>
+        <span class="stamp">Completed</span>
+      </article>
+
+      <article class="step active" style="animation-delay: 280ms;">
+        <h2 class="title">Smoky Midline</h2>
+        <p class="copy">Mezcal builds with saline micro-doses.</p>
+        <span class="stamp">In Progress</span>
+      </article>
+
+      <article class="step" style="animation-delay: 380ms;">
+        <h2 class="title">Late Finish</h2>
+        <p class="copy">Long finish tuning and aroma calibration.</p>
+      </article>
+    </div>
+
+    <section class="insight">
+      <b>Flavor drift: +11%</b>
+      <p>You are naturally moving from floral to smoky-biased builds. Keep one high-acid recipe in rotation to avoid palate fatigue.</p>
+    </section>
+
+    <nav>
+      <span>Home</span>
+      <span class="active">Journey</span>
+      <span>Bar</span>
+      <span>Profile</span>
+    </nav>
+  </section>
+</body>
+</html>

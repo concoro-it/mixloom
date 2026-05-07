@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mixloom Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #110d0a;
+      --surface: #1a130f;
+      --surface-2: #231911;
+      --text: #f7e8d8;
+      --muted: #b9a28e;
+      --line: #3f3024;
+      --accent: #ea9f68;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(840px 560px at 90% -10%, rgba(154,93,54,0.28) 0%, transparent 56%),
+        radial-gradient(760px 500px at 0 100%, rgba(59,42,29,0.52) 0%, transparent 61%),
+        var(--bg);
+    }
+
+    .phone {
+      width: min(420px, 100%);
+      min-height: 820px;
+      border-radius: 44px;
+      border: 1px solid rgba(234,159,104,0.24);
+      background: linear-gradient(180deg, #1b140f 0%, #110d0a 100%);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.48);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 24px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .wrap {
+      padding: 0 24px 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 6px 0 8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .block {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(165deg, var(--surface), var(--surface-2));
+      padding: 13px 14px;
+    }
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(247,232,216,0.14);
+    }
+
+    .line:last-child { border-bottom: 0; }
+
+    .line b {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: none;
+      background: #160f0b;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--text);
+      padding: 13px 14px;
+      font-family: "Manrope", sans-serif;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 220ms ease;
+    }
+
+    textarea:focus { border-color: rgba(234,159,104,0.5); }
+    textarea::placeholder { color: #8f7863; }
+
+    .submit {
+      margin-top: auto;
+      border: 1px solid rgba(234,159,104,0.45);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(234,159,104,0.22), rgba(234,159,104,0.08));
+      color: var(--text);
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      padding: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 0; }
+      .phone { width: 100%; min-height: 100vh; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="phone">
+    <header><span>Cancel</span><span>Preview</span></header>
+
+    <main class="wrap">
+      <h1>Rate Hearst<br>Martini</h1>
+      <p class="sub">Log structure, balance, and finish while the memory is still vivid.</p>
+
+      <section class="block">
+        <div class="line"><b>Overall</b><span class="stars">* * * * .</span></div>
+        <div class="line"><b>Balance</b><span class="stars">* * * . .</span></div>
+        <div class="line"><b>Aroma</b><span class="stars">* * * * * </span></div>
+      </section>
+
+      <textarea placeholder="Write a short tasting note: first sip impression, mid palate movement, and final finish."></textarea>
+
+      <button class="submit">Save tasting note</button>
+    </main>
+  </section>
+</body>
+</html>
